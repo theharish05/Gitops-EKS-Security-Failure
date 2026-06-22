@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: customer-service-pod
+  namespace: default
+  labels:
+    app: customer-service
+spec:
+  serviceAccountName: customer-service-sa
+  containers:
+    - name: customer-app
+      image: 823729324830.dkr.ecr.us-east-1.amazonaws.com/customer-service:latest
+      imagePullPolicy: Always
